@@ -16,8 +16,8 @@ type Client struct {
 }
 
 type SearchRequest struct {
-	Query             string    `json:"query"`
-	NumResults        int       `json:"numResults,omitempty"`
+	Query              string   `json:"query"`
+	NumResults         int      `json:"numResults,omitempty"`
 	StartPublishedDate *string  `json:"startPublishedDate,omitempty"`
 	EndPublishedDate   *string  `json:"endPublishedDate,omitempty"`
 	UseAutoprompt      bool     `json:"useAutoprompt,omitempty"`
@@ -114,42 +114,6 @@ func (c *Client) SearchALEastNews(date time.Time) (*SearchResponse, error) {
 	req := SearchRequest{
 		Query:              "AL East American League East Yankees Orioles Red Sox Rays standings",
 		NumResults:         5,
-		StartPublishedDate: &startDate,
-		EndPublishedDate:   &endDate,
-		UseAutoprompt:      true,
-		Contents: Contents{
-			Text: true,
-		},
-	}
-
-	return c.Search(req)
-}
-
-func (c *Client) SearchUpcomingSchedule(date time.Time) (*SearchResponse, error) {
-	startDate := date.Format("2006-01-02")
-	endDate := date.AddDate(0, 0, 7).Format("2006-01-02")
-
-	req := SearchRequest{
-		Query:              "Toronto Blue Jays upcoming schedule games today tomorrow this week",
-		NumResults:         8,
-		StartPublishedDate: &startDate,
-		EndPublishedDate:   &endDate,
-		UseAutoprompt:      true,
-		Contents: Contents{
-			Text: true,
-		},
-	}
-
-	return c.Search(req)
-}
-
-func (c *Client) SearchGameResults(date time.Time) (*SearchResponse, error) {
-	startDate := date.AddDate(0, 0, -7).Format("2006-01-02")
-	endDate := date.AddDate(0, 0, -1).Format("2006-01-02")
-
-	req := SearchRequest{
-		Query:              "Toronto Blue Jays game results scores last week yesterday final score",
-		NumResults:         8,
 		StartPublishedDate: &startDate,
 		EndPublishedDate:   &endDate,
 		UseAutoprompt:      true,

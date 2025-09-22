@@ -7,6 +7,7 @@ import (
 	"time"
 
 	"sports-newsletter/config"
+	"sports-newsletter/email"
 	"sports-newsletter/exa"
 	"sports-newsletter/newsletter"
 	"sports-newsletter/openai"
@@ -58,5 +59,21 @@ func main() {
 		log.Fatalf("Failed to write newsletter to file: %v", err)
 	}
 	log.Printf(newsletterContent)
+
+	if cfg.SMTPUsername != "" && cfg.SMTPPassword != "" && cfg.EmailFrom != "" && cfg.EmailTo != "" {
+		emailSender := email.NewSender(cfg.SMTPHost, cfg.SMTPPort, cfg.SMTPUsername, cfg.SMTPPassword, cfg.EmailFrom)
+
+		subject := fmt.Sprintf("%s - %s", cfg.NewsletterName, today.Format("January 2, 2006"))
+
+		fmt.Println("Sending newsletter via email...")
+		err = emailSender.SendEmail(cfg.EmailTo, subject, newsletterContent)
+		if err != nil {
+			log.Printf("Failed to send email: %v", err)
+		} else {
+			fmt.Printf("Newsletter sent successfully to %s\n", cfg.EmailTo)
+		}
+	} else {
+		fmt.Println("Email configuration incomplete, skipping email send")
+	}
 
 }

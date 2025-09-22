@@ -12,6 +12,12 @@ type Config struct {
 	OpenAIBaseURL  string
 	NewsletterName string
 	OpenAIModel    string
+	SMTPHost       string
+	SMTPPort       string
+	SMTPUsername   string
+	SMTPPassword   string
+	EmailFrom      string
+	EmailTo        string
 }
 
 func Load() (*Config, error) {
@@ -23,6 +29,12 @@ func Load() (*Config, error) {
 		OpenAIBaseURL:  getEnvWithDefault("OPENAI_BASE_URL", "https://api.openai.com/v1"),
 		NewsletterName: getEnvWithDefault("NEWSLETTER_NAME", "Blue Jays Daily"),
 		OpenAIModel:    getEnvWithDefault("OPENAI_MODEL", "openai/gpt-5"),
+		SMTPHost:       getEnvWithDefault("SMTP_HOST", "smtp.fastmail.com"),
+		SMTPPort:       getEnvWithDefault("SMTP_PORT", "465"),
+		SMTPUsername:   os.Getenv("SMTP_USERNAME"),
+		SMTPPassword:   os.Getenv("SMTP_PASSWORD"),
+		EmailFrom:      os.Getenv("EMAIL_FROM"),
+		EmailTo:        os.Getenv("EMAIL_TO"),
 	}, nil
 }
 
